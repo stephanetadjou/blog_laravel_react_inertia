@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-
 use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Auth;
+
 class Post extends Model
 {
     use HasFactory;
@@ -33,13 +34,13 @@ class Post extends Model
         return $this->belongsToMany(User::class,'posts_likes');
     }
 
-    public funtion getIsLikedAttribute(): bool
+    public function getIsLikedAttribute(): bool
     {
-        retun Auth::check() && $this->likedBy->contrains('id',Auth::id())
+        return Auth::check() && $this->likedBy->contrains('id',Auth::id());
     }
 
     public function getLikedCountAttribute(): int 
     {
-        retun $this->likedBy->count();
+        return $this->likedBy->count();
     }
 }
